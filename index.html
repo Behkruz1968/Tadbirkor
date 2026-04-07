@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tadbirkor — Biznes Platformasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #f5a623;
+    --accent2: #e85d04;
+    --text: #f0f0f5;
+    --muted: #7a7a8c;
+    --green: #00c896;
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(245,166,35,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '✦'; }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    max-width: 900px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 20px auto 40px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(245,166,35,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(245,166,35,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 70px;
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION BASE */
+  section { padding: 100px 24px; position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* BIZNES YO'NALISHLARI */
+  .biz-section { background: var(--surface); }
+  .biz-section .container > .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+  }
+  .biz-section .col { flex: 1; min-width: 260px; }
+
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .biz-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-card:hover, .biz-card.active {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    background: rgba(245,166,35,0.05);
+  }
+  .biz-card.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .biz-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .biz-name { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; }
+
+  /* HOW IT WORKS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 56px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .step-card:hover { border-color: rgba(245,166,35,0.3); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(245,166,35,0.15);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .step-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  /* FEATURES */
+  .features-section { background: var(--surface); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 56px;
+  }
+  .feature-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature-card:hover {
+    border-color: rgba(245,166,35,0.3);
+    transform: translateY(-4px);
+  }
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(245,166,35,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    border: 1px solid rgba(245,166,35,0.2);
+  }
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .feature-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+  /* VIDEO COURSES */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 56px;
+  }
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .course-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245,166,35,0.3);
+  }
+  .course-thumb {
+    position: relative;
+    background: var(--surface2);
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .course-thumb-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,166,35,0.15), rgba(232,93,4,0.1));
+  }
+  .course-play {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .course-play:hover { transform: scale(1.1); }
+  .course-play svg { margin-left: 3px; }
+  .course-tag-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(10,10,15,0.85);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--accent);
+    z-index: 2;
+  }
+  .course-dur {
+    position: absolute;
+    bottom: 12px; right: 12px;
+    background: rgba(10,10,15,0.85);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.73rem;
+    color: var(--muted);
+    z-index: 2;
+  }
+  .course-body { padding: 20px; }
+  .course-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .course-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .course-mentor {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mentor-avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #0a0a0f;
+  }
+  .course-rating { color: var(--accent); display: flex; align-items: center; gap: 3px; }
+
+  /* MENTORS */
+  .mentors-section { background: var(--surface); }
+  .mentors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 56px;
+  }
+  .mentor-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .mentor-card:hover {
+    border-color: rgba(245,166,35,0.3);
+    transform: translateY(-4px);
+  }
+  .mentor-pic {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    font-family: 'Syne', sans-serif;
+    border: 2px solid rgba(245,166,35,0.3);
+  }
+  .mentor-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .mentor-role { color: var(--muted); font-size: 0.82rem; margin-bottom: 14px; }
+  .mentor-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 3px 10px;
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
+  /* CTA BANNER */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(245,166,35,0.12), rgba(232,93,4,0.08));
+    border-top: 1px solid rgba(245,166,35,0.15);
+    border-bottom: 1px solid rgba(245,166,35,0.15);
+    text-align: center;
+  }
+  .cta-section .section-title { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 48px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { color: var(--muted); font-size: 0.83rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: rgba(255,255,255,0.07);
+    border: none;
+    color: var(--muted);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.12); }
+  .modal h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .modal-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-input:focus { border-color: var(--accent); }
+  .modal-input::placeholder { color: var(--muted); }
+  .modal-submit {
+    width: 100%;
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 4px;
+  }
+  .modal-submit:hover { opacity: 0.85; }
+
+  /* VIDEO MODAL */
+  .video-modal {
+    max-width: 700px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .video-modal-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .video-modal-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .video-modal-header .modal-close { position: static; }
+  .video-player-area {
+    background: #000;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+  .video-player-area svg { opacity: 0.4; }
+  .video-note { color: var(--muted); font-size: 0.9rem; }
+  .video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .video-link:hover { background: rgba(245,166,35,0.2); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-stats { gap: 28px; }
+    section { padding: 70px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Tadbirkor<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#businesses">Biznes turlari</a></li>
+    <li><a href="#how">Qanday ishlaydi</a></li>
+    <li><a href="#courses">Kurslar</a></li>
+    <li><a href="#mentors">Mentorlar</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openSignup()">Bepul boshlash →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Markaziy Osiyoning #1 Biznes Platformasi</div>
+  <h1>Har qanday biznesni<br><em>noldan professional</em><br>darajaga olib chiq</h1>
+  <p class="hero-sub">O'rgan, qur va rivojlantir — startup, e-commerce, restoran yoki IT — hammasi bir platformada.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="openSignup()">Hoziroq boshlash — Bepul</button>
+    <button class="btn-ghost" onclick="openVideo('intro')">▶ Videoni ko'rish</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">11+</div>
+      <div class="stat-label">Biznes yo'nalishi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Video kurs</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">20+</div>
+      <div class="stat-label">Mentor</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">7</div>
+      <div class="stat-label">Qadam tizimi</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIZNES YO'NALISHLARI -->
+<section class="biz-section" id="businesses">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <span class="section-tag">Biznes turlari</span>
+        <h2 class="section-title">Qaysi biznesni<br>o'rganmoqchisiz?</h2>
+        <p class="section-sub">11 ta yo'nalishdan birini tanlang — platforma sizga individual yo'l ko'rsatadi.</p>
+      </div>
+      <div class="col" style="display:flex; align-items:center;">
+        <div id="biz-detail" style="background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:24px; width:100%;">
+          <div style="font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:8px;" id="biz-detail-title">Yo'nalish tanlang</div>
+          <div style="color:var(--muted); font-size:0.88rem; line-height:1.6;" id="biz-detail-desc">Quyidagi yo'nalishlardan birini bosing va sizga mos individual kurs rejasi taqdim etiladi.</div>
+        </div>
+      </div>
+    </div>
+    <div class="biz-grid reveal" id="biz-grid">
+      <!-- JS orqali to'ldiriladi -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <span class="section-tag">Jarayon</span>
+    <h2 class="section-title">Qanday ishlaydi?</h2>
+    <p class="section-sub">7 ta bosqichda siz boshlovchidan professionalga aylanasiz.</p>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">🎯 Tanlash</div>
+        <div class="step-desc">O'zingizga mos biznes yo'nalishini tanlaysiz. Platforma sizga individual o'quv yo'li beradi.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">📚 O'rganish</div>
+        <div class="step-desc">Video darslar va interaktiv kurslar orqali nazariy bilim olasiz. Har bir modul amaliyotga yo'naltirilgan.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">🔨 Qurish</div>
+        <div class="step-desc">Business Builder — idea, plan, marketing, product, launch bosqichlari orqali o'z biznesingizni qurasiz.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">💪 Amaliyot</div>
+        <div class="step-desc">Real vazifalar, challengelar va case study'lar orqali tajriba to'playsiz. Xatolar — o'rganishning bir qismi.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <div class="step-title">🧑‍💼 Mentorlik</div>
+        <div class="step-desc">Soha ekspertlari bilan bevosita ishlaysiz. Savol berasiz, feedback olasiz, yo'naltirilasiz.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <div class="step-title">📈 Rivojlantirish</div>
+        <div class="step-desc">Marketing, savdo va biznes scaling strategiyalarini o'rganasiz. O'sish sxemangizni tuzasiz.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">07</div>
+        <div class="step-title">💰 Moliyalashtirish</div>
+        <div class="step-desc">Investor, grant va crowdfunding imkoniyatlariga ulanasiz. Biznesingiz uchun mablag' topasiz.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- KURSLAR -->
+<section id="courses" style="background: var(--surface);">
+  <div class="container">
+    <span class="section-tag">Video Darslar</span>
+    <h2 class="section-title">Mashhur kurslar</h2>
+    <p class="section-sub">Tajribali mentorlar tomonidan tayyorlangan amaliy video darslar.</p>
+    <div class="courses-grid reveal" id="courses-grid">
+      <!-- JS orqali to'ldiriladi -->
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <button class="btn-ghost" onclick="openSignup()">Barcha kurslarni ko'rish →</button>
+    </div>
+  </div>
+</section>
+<!-- PRICING -->
+<section id="pricing" style="background: var(--surface);">
+  <div class="container" style="text-align:center;">
+    <span class="section-tag">Pricing</span>
+    <h2 class="section-title">Oddiy va adolatli narx</h2>
+    <p class="section-sub" style="margin:0 auto 40px;">
+      Barcha biznes yo‘nalishlari, mentorlar va builder tizimiga to‘liq kirish.
+    </p>
+
+    <div style="max-width:400px; margin:0 auto; background:var(--bg); border:1px solid var(--border); border-radius:20px; padding:40px;">
+      <h3 style="font-family:'Syne'; font-size:1.5rem; margin-bottom:10px;">Premium</h3>
+      
+      <div id="price" style="font-size:2.5rem; font-weight:800; margin:20px 0;">
+        40 000 so‘m
+      </div>
+
+      <ul style="text-align:left; color:var(--muted); font-size:0.9rem; line-height:1.8;">
+        <li>✔ 50+ video kurs</li>
+        <li>✔ Barcha biznes yo‘nalishlari</li>
+        <li>✔ Business Builder (step-by-step)</li>
+        <li>✔ Mentorlar bilan ishlash</li>
+        <li>✔ Community access</li>
+        <li>✔ Challenge va eventlar</li>
+      </ul>
+
+      <button class="btn-primary" style="margin-top:24px;" onclick="openWheel()">
+        🎁 Chegirma olish
+      </button>
+    </div>
+  </div>
+</section>
+<!-- FEATURES -->
+<section class="features-section" id="features" style="background: var(--bg);">
+  <div class="container">
+    <span class="section-tag">Funksiyalar</span>
+    <h2 class="section-title">Platforma imkoniyatlari</h2>
+    <p class="section-sub">Bir joyda — barcha vositalar, hamjamiyat va professional mentor.</p>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">AI Business Assistant</div>
+        <div class="feature-desc">Sun'iy intellekt yordamchi biznes g'oya beradi, strategiya yozadi, marketing reja tuzishga yordam beradi.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏗️</div>
+        <div class="feature-title">Business Builder</div>
+        <div class="feature-desc">Idea → Plan → Marketing → Product → Launch — step-by-step biznes qurish tizimi. Real natija chiqaradi.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <div class="feature-title">Mentor Marketplace</div>
+        <div class="feature-desc">20+ soha eksperti. Hamkor toping, jamoa yig'ing, tajriba almashing. Har bir mentor real tadbirkor.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Business Challenges</div>
+        <div class="feature-desc">Real biznes vazifalari va musobaqalar. Amaliyot — eng yaxshi o'qituvchi.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💸</div>
+        <div class="feature-title">Funding System</div>
+        <div class="feature-desc">Investor, grant va crowdfunding imkoniyatlari. Biznesingizni moliyalashtirish yo'lini toping.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎪</div>
+        <div class="feature-title">Events & Hackathons</div>
+        <div class="feature-desc">Workshop, hackathon, pitch competition. Offline va online tadbirlar orqali network qurasiz.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHEEL MODAL -->
+<div class="modal-overlay" id="wheel-modal">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-close" onclick="closeModal('wheel-modal')">✕</button>
+
+    <h3>Omadni sinab ko‘ring 🎡</h3>
+    <p>Spin qiling va chegirma yuting!</p>
+
+    <div id="wheel" style="
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      margin:20px auto;
+      border:6px solid var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      transition: transform 2s ease-out;
+      background: conic-gradient(
+        #f5a623 0% 33%,
+        #00c896 33% 66%,
+        #e85d04 66% 100%
+      );
+    ">
+      🎡
+    </div>
+
+    <button class="btn-primary" onclick="spinWheel()">SPIN</button>
+
+    <p id="result" style="margin-top:20px; font-weight:600;"></p>
+  </div>
+</div>
+<!-- MENTORS -->
+<section class="mentors-section" id="mentors">
+  <div class="container">
+    <span class="section-tag">Mentorlar</span>
+    <h2 class="section-title">Ekspert mentorlar</h2>
+    <p class="section-sub">Real tajribali tadbirkorlar siz bilan ishlashga tayyor.</p>
+    <div class="mentors-grid reveal" id="mentors-grid">
+      <!-- JS orqali to'ldiriladi -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container" style="text-align:center;">
+    <span class="section-tag">Hoziroq boshlang</span>
+    <h2 class="section-title">Biznesingizni bugun<br>boshlang — bepul</h2>
+    <p class="section-sub" style="margin: 16px auto 36px;">16–35 yosh. Talaba. Yangi tadbirkor. Freelancer. Kimligingizdan qat'i nazar — bu platforma siz uchun.</p>
+    <button class="btn-primary" style="font-size:1.05rem; padding:16px 40px;" onclick="openSignup()">Bepul ro'yxatdan o'tish →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tadbirkor<span>.</span></div>
+  <div class="footer-copy">© 2024 Tadbirkor Platform. Barcha huquqlar himoyalangan.</div>
+  <div class="footer-links">
+    <a href="#">Haqida</a>
+    <a href="#">Maxfiylik</a>
+    <a href="#">Bog'lanish</a>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signup-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup-modal')">✕</button>
+    <h3>Tadbirkorga qo'shiling 🚀</h3>
+    <p>Bepul ro'yxatdan o'ting va birinchi darsga kiring.</p>
+    <input class="modal-input" type="text" placeholder="Ismingiz">
+    <input class="modal-input" type="email" placeholder="Email manzilingiz">
+    <select class="modal-input" style="cursor:pointer;">
+      <option value="">Qaysi biznes yo'nalishi?</option>
+      <option>Startup</option>
+      <option>E-commerce</option>
+      <option>Online biznes</option>
+      <option>Restoran / Cafe</option>
+      <option>IT va dasturlash</option>
+      <option>Marketing agency</option>
+      <option>Freelancing</option>
+      <option>Ta'lim markazi</option>
+      <option>Savdo va retail</option>
+      <option>Finance va trading</option>
+      <option>Ishlab chiqarish</option>
+    </select>
+    <button class="modal-submit" onclick="handleSignup()">Ro'yxatdan o'tish — Bepul ✓</button>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="video-modal">
+  <div class="modal video-modal">
+    <div class="video-modal-header">
+      <h3 id="video-modal-title">Kurs videosi</h3>
+      <button class="modal-close" onclick="closeModal('video-modal')">✕</button>
+    </div>
+    <div class="video-player-area">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="31" stroke="white" stroke-width="2"/>
+        <polygon points="26,20 50,32 26,44" fill="white"/>
+      </svg>
+      <div class="video-note" id="video-note">Bu kursning to'liq videosi platforma ishga tushgandan so'ng mavjud bo'ladi.</div>
+      <a href="#" class="video-link" onclick="return false;">▶ YouTube orqali ko'rish</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATA
+const businesses = [
+  { icon: '🚀', name: 'Startup', desc: "G'oyangizni mahsulotga aylantiring. MVP qurishdan investor topishgacha bo'lgan to'liq yo'l." },
+  { icon: '🛒', name: 'E-commerce', desc: "Online do'kon oching, mahsulot soting va logistikani o'rganing." },
+  { icon: '💻', name: 'Online Biznes', desc: "Internetda daromad qilishning barcha usullari: SaaS, affiliate, content." },
+  { icon: '🍽️', name: 'Restoran / Cafe', desc: "Menyudan boshqaruvgacha — oshxona biznesining barcha sirlari." },
+  { icon: '⌨️', name: 'IT / Dasturlash', desc: "Tech startup yoki freelance dev sifatida biznes qurishni o'rganing." },
+  { icon: '📣', name: 'Marketing Agency', desc: "Brendlarga xizmat ko'rsatuvchi marketing agentlik ochish." },
+  { icon: '🎯', name: 'Freelancing', desc: "Mustaqil ishlash, mijoz topish va daromadingizni oshirish." },
+  { icon: '🎓', name: "Ta'lim markazi", desc: "Kurs, repetitor yoki akademiya biznesini boshlash va o'stirish." },
+  { icon: '🏪', name: 'Savdo / Retail', desc: "Tovar savdosi, ombor boshqaruvi va sotuvni oshirish usullari." },
+  { icon: '📈', name: 'Finance / Trading', desc: "Moliyaviy savodxonlik, investitsiya va trading asoslari." },
+  { icon: '🏭', name: 'Ishlab chiqarish', desc: "Mahsulot ishlab chiqarish, supply chain va B2B savdo." }
+];
+function openWheel() {
+  document.getElementById('wheel-modal').classList.add('open');
+}
+
+function spinWheel() {
+  const wheel = document.getElementById('wheel');
+  const result = document.getElementById('result');
+
+  const prizes = [5, 10, 20]; // foizlar
+  const randomIndex = Math.floor(Math.random() * prizes.length);
+  const prize = prizes[randomIndex];
+
+  const rotate = 360 * 5 + (randomIndex * 120); // aylanish
+
+  wheel.style.transform = `rotate(${rotate}deg)`;
+
+  setTimeout(() => {
+    result.innerText = `🎉 Siz ${prize}% chegirma yutdingiz!`;
+
+    const newPrice = 40000 - (40000 * prize / 100);
+    document.getElementById('price').innerText = `${newPrice.toFixed(0)} so‘m`;
+
+  }, 2000);
+}
+
+const courses = [
+  { tag: 'Startup', title: 'MVP ni 30 kunda qurish', mentor: 'Alisher T.', rating: 4.9, reviews: 128, duration: '4 soat 20 min', color: '#f5a623' },
+  { tag: 'E-commerce', title: "Online do'kon ochish — Boshlang'ich qo'llanma", mentor: 'Nodira K.', rating: 4.8, reviews: 94, duration: '3 soat 10 min', color: '#00c896' },
+  { tag: 'Marketing', title: 'SMM va Digital marketing asoslari', mentor: 'Bobur R.', rating: 4.7, reviews: 211, duration: '5 soat', color: '#7c6fcd' },
+  { tag: 'Freelancing', title: "Upwork va Freelance bozorida o'zingizni brand qiling", mentor: 'Sarvar M.', rating: 4.9, reviews: 87, duration: '2 soat 45 min', color: '#e85d04' },
+  { tag: 'Finance', title: 'Biznes moliyasi: Hisoblik va cashflow', mentor: 'Dilnoza A.', rating: 4.6, reviews: 63, duration: '3 soat 30 min', color: '#0ea5e9' },
+  { tag: 'IT', title: 'Tech startup: Idea dan ProductHunt launchgacha', mentor: 'Jasur N.', rating: 5.0, reviews: 42, duration: '6 soat', color: '#10b981' }
+];
+
+const mentors = [
+  { initials: 'AT', name: 'Alisher Tursunov', role: 'Startup Founder & Investor', tags: ['Startup', 'Funding', 'MVP'], bg: 'linear-gradient(135deg,#f5a623,#e85d04)' },
+  { initials: 'NK', name: 'Nodira Karimova', role: 'E-commerce Ekspert', tags: ['E-commerce', 'Branding', 'Savdo'], bg: 'linear-gradient(135deg,#00c896,#0ea5e9)' },
+  { initials: 'BR', name: 'Bobur Rahimov', role: 'Digital Marketing Director', tags: ['SMM', 'SEO', 'Ads'], bg: 'linear-gradient(135deg,#7c6fcd,#e85d04)' },
+  { initials: 'SM', name: 'Sarvar Mirzayev', role: 'Top Freelancer & Coach', tags: ['Freelance', 'Upwork', 'Klient'], bg: 'linear-gradient(135deg,#f5a623,#7c6fcd)' }
+];
+
+// Render business grid
+const bizGrid = document.getElementById('biz-grid');
+businesses.forEach((b, i) => {
+  const card = document.createElement('div');
+  card.className = 'biz-card' + (i === 0 ? ' active' : '');
+  card.innerHTML = `<div class="biz-icon">${b.icon}</div><div class="biz-name">${b.name}</div>`;
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.biz-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById('biz-detail-title').textContent = b.icon + ' ' + b.name;
+    document.getElementById('biz-detail-desc').textContent = b.desc;
+  });
+  bizGrid.appendChild(card);
+});
+// Set first detail
+document.getElementById('biz-detail-title').textContent = businesses[0].icon + ' ' + businesses[0].name;
+document.getElementById('biz-detail-desc').textContent = businesses[0].desc;
+
+// Render courses
+const coursesGrid = document.getElementById('courses-grid');
+courses.forEach(c => {
+  const initial = c.mentor.charAt(0);
+  coursesGrid.innerHTML += `
+    <div class="course-card" onclick="openVideo('${c.title}')">
+      <div class="course-thumb">
+        <div class="course-thumb-bg" style="background: linear-gradient(135deg, ${c.color}22, ${c.color}11);"></div>
+        <div class="course-tag-badge">${c.tag}</div>
+        <button class="course-play" style="background:${c.color}">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <polygon points="6,4 15,9 6,14" fill="#0a0a0f"/>
+          </svg>
+        </button>
+        <div class="course-dur">${c.duration}</div>
+      </div>
+      <div class="course-body">
+        <div class="course-title">${c.title}</div>
+        <div class="course-meta">
+          <div class="course-mentor">
+            <div class="mentor-avatar">${initial}</div>
+            ${c.mentor}
+          </div>
+          <div class="course-rating">★ ${c.rating}</div>
+          <div style="color:var(--muted)">(${c.reviews})</div>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+// Render mentors
+const mentorsGrid = document.getElementById('mentors-grid');
+mentors.forEach(m => {
+  mentorsGrid.innerHTML += `
+    <div class="mentor-card">
+      <div class="mentor-pic" style="background:${m.bg}">${m.initials}</div>
+      <div class="mentor-name">${m.name}</div>
+      <div class="mentor-role">${m.role}</div>
+      <div class="mentor-tags">
+        ${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+    </div>
+  `;
+});
+
+// Modal
+function openSignup() {
+  document.getElementById('signup-modal').classList.add('open');
+}
+function openVideo(title) {
+  document.getElementById('video-modal-title').textContent = title === 'intro' ? "Tadbirkor platformasi haqida" : title;
+  document.getElementById('video-note').textContent =
+    title === 'intro'
+      ? "Tadbirkor platformasining tanishuv videosi tez orada qo'shiladi."
+      : `"${title}" kursining to'liq videosi platforma ishga tushgandan so'ng mavjud bo'ladi.`;
+  document.getElementById('video-modal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function handleSignup() {
+  const modal = document.getElementById('signup-modal');
+  modal.querySelector('.modal').innerHTML = `
+    <div style="text-align:center; padding: 20px 0;">
+      <div style="font-size:3rem; margin-bottom:16px;">🎉</div>
+      <h3 style="font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:8px;">Xush kelibsiz!</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:24px;">Ro'yxatdan o'tdingiz. Platforma ishga tushishi haqida xabardor qilamiz.</p>
+      <button class="btn-primary" onclick="closeModal('signup-modal')">Rahmat! ✓</button>
+    </div>
+  `;
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
